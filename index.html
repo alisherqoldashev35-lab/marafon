@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marafon · 30 kun</title>
+<style>
+:root{--bg:#e3f2fd;--bg2:#f3e8fb;--card:#fff;--ink:#3b1f66;--mute:#8a74ad;--lil:#8e5fd0;--pink:#f06ca8;--line:#ead6f3;--r1:#fdeaf4;--r2:#f1e8fb;--ok:#1b9e4b;--okbg:#c8f0d2;--no:#d32f2f;--nobg:#ffd0d6;--hd:#8e5fd0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14172b;--bg2:#1f1838;--card:#23223d;--ink:#f1e8ff;--mute:#a995cc;--line:#3b3466;--r1:#2c2748;--r2:#272445;--ok:#6fe39a;--okbg:#1d4a33;--no:#ff8a95;--nobg:#5a2430;--hd:#6b45a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14172b;--bg2:#1f1838;--card:#23223d;--ink:#f1e8ff;--mute:#a995cc;--line:#3b3466;--r1:#2c2748;--r2:#272445;--ok:#6fe39a;--okbg:#1d4a33;--no:#ff8a95;--nobg:#5a2430;--hd:#6b45a8;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font:14px/1.4 Arial,Helvetica,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.wrap{max-width:1200px;margin:0 auto;padding:12px}
+h1{margin:4px 0 10px;font-size:24px;letter-spacing:.5px;background:linear-gradient(90deg,var(--pink),var(--lil));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 2px 8px rgba(142,95,208,.12)}
+.st b{display:block;font-size:22px}.st span{color:var(--mute);font-size:12px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:10px;box-shadow:0 4px 14px rgba(142,95,208,.18)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row+.row{margin-top:8px}
+button{font:inherit;border:1.5px solid var(--line);background:var(--r2);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer}
+button.on{background:linear-gradient(135deg,var(--pink),var(--lil));color:#fff;border-color:transparent;font-weight:700}
+.tool{flex:1;min-width:70px;text-align:center}.tool.t-c.on{background:#22b45a}.tool.t-x.on{background:#e04656}
+.hint{color:var(--mute);font-size:12px;flex:1;min-width:150px}
+.tbl{overflow:auto;max-height:68vh;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 4px 18px rgba(142,95,208,.15)}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;height:34px;padding:0}
+th{position:sticky;top:0;z-index:3;background:var(--hd);color:#fff;font-size:11px;min-width:34px}
+tbody tr:nth-child(odd){background:var(--r1)}tbody tr:nth-child(even){background:var(--r2)}
+td.d{min-width:34px;font:700 16px "Segoe UI Symbol","Apple Symbols",Arial,sans-serif;cursor:pointer;user-select:none}
+td.c{background:var(--okbg);color:var(--ok)}td.x{background:var(--nobg);color:var(--no)}
+.nm{position:sticky;left:0;z-index:2;background:inherit;text-align:left;min-width:92px;padding:3px 8px;font-weight:700}
+th.nm{z-index:4;background:var(--hd)}
+.nm small{display:block;line-height:1}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:3px}.dot.on{background:var(--no)}
+.edit .nm span{outline:1.5px dashed var(--pink);padding:0 3px;border-radius:4px}
+.res{min-width:130px;padding:4px 8px;text-align:left}.res i{display:block;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:3px}.res i u{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lil))}
+.res b{color:var(--ok)}.res em{color:var(--no);font-style:normal;font-weight:700;margin-left:6px}.res s{text-decoration:none;color:var(--mute);margin-left:6px}
+tr.out{opacity:.6}tr.out .nm span{text-decoration:line-through}
+.badge{display:inline-block;background:var(--no);color:#fff;border-radius:8px;font-size:10px;padding:1px 6px;margin-left:4px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--no);color:#fff;padding:10px 16px;border-radius:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head>
+<body><div class="wrap">
+<h1>Marafon · 30 kun</h1>
+<div class="stats"><div class="st"><b id="sA">0</b><span>Qatnashmoqda</span></div><div class="st"><b id="sO">0</b><span>Chiqib ketdi</span></div><div class="st"><b id="sC">0</b><span>Jami ✓</span></div></div>
+<div class="bar">
+<div class="row"><button id="tabA">Asosiy</button><button id="tabB">Tarjima + shadowing</button></div>
+<div class="row"><button class="tool t-c" data-t="c">✓ Bajardi</button><button class="tool t-x" data-t="x">✗ Bajarmadi</button><button class="tool" data-t="e">⌫ O’chirish</button><button class="tool" data-t="r">✎ Ismlar</button></div>
+<div class="row"><span class="hint" id="hint"></span><button id="rst">Tozalash</button></div>
+</div>
+<div class="tbl" id="tbl"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+</div><div class="toast" id="toast"></div>
+<script>
+const KEY="marafon_v1",MAX=3;
+const mk=()=>Array.from({length:30},(_,i)=>({n:"ID "+String(i+1).padStart(3,"0"),m:Array(30).fill("")}));
+let S={tab:"a",tool:"c",a:mk(),b:mk()};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.a&&j.b)S=Object.assign(S,j)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cnt=(s,k)=>s.m.filter(v=>v===k).length;
+const $=id=>document.getElementById(id);
+const hints={c:"Tanlang, so’ng istalgan katakni bosing — ✓ qo’yiladi.",x:"Tanlang, so’ng katakni bosing — ✗ qo’yiladi. 3 ta ✗ = chiqib ketadi.",e:"Katakni bosing — belgi o’chadi.",r:"Ismni bosib yozing, so’ng boshqa joyni bosing."};
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2600)}
+function render(){
+  const list=S[S.tab];
+  document.querySelectorAll(".tool").forEach(b=>b.classList.toggle("on",b.dataset.t===S.tool));
+  $("tabA").classList.toggle("on",S.tab==="a");$("tabB").classList.toggle("on",S.tab==="b");
+  $("hint").textContent=hints[S.tool];$("tbl").classList.toggle("edit",S.tool==="r");
+  $("th").innerHTML="<tr><th class='nm'>Talabalar</th>"+Array.from({length:30},(_,i)=>"<th>"+(i+1)+"-kun</th>").join("")+"<th class='res'>Natija (30 kun)</th></tr>";
+  const rows=list.map((s,i)=>({s,i,out:cnt(s,"x")>=MAX}));
+  rows.sort((p,q)=>p.out-q.out||p.i-q.i);
+  $("tb").innerHTML=rows.map(({s,i,out})=>{
+    const c=cnt(s,"c"),x=cnt(s,"x"),p=Math.round(c/30*100);
+    const dots=[0,1,2].map(k=>"<i class='dot"+(k<x?" on":"")+"'></i>").join("");
+    const cells=s.m.map((v,d)=>"<td class='d "+v+"' data-i='"+i+"' data-d='"+d+"'>"+(v==="c"?"✓":v==="x"?"✗":"")+"</td>").join("");
+    return "<tr class='"+(out?"out":"")+"'><td class='nm'><span data-i='"+i+"' contenteditable='"+(S.tool==="r")+"'>"+s.n.replace(/</g,"&lt;")+"</span>"+(out?"<span class='badge'>CHIQDI</span>":"")+"<small>"+dots+"</small></td>"+cells+"<td class='res'><i><u style='width:"+p+"%'></u></i><b>✓ "+c+"</b><em>✗ "+x+"</em><s>"+p+"%</s></td></tr>";
+  }).join("");
+  const outN=rows.filter(r=>r.out).length;
+  $("sA").textContent=list.length-outN;$("sO").textContent=outN;$("sC").textContent=list.reduce((a,s)=>a+cnt(s,"c"),0);
+}
+$("tb").addEventListener("click",e=>{
+  const td=e.target.closest("td.d");if(!td||S.tool==="r")return;
+  const s=S[S.tab][+td.dataset.i],d=+td.dataset.d,was=cnt(s,"x")>=MAX;
+  if(was&&S.tool!=="e"){toast(s.n+" chiqib ketgan. Qaytarish uchun ⌫ bilan ✗ ni o’chiring.");return}
+  s.m[d]=S.tool==="e"?"":S.tool;save();render();
+  if(!was&&cnt(s,"x")>=MAX)toast(s.n+" — 3 ta ✗ oldi va chiqarildi");
+});
+$("tb").addEventListener("focusout",e=>{
+  const sp=e.target.closest("span[data-i]");if(!sp||sp.classList.contains("badge"))return;
+  const v=sp.textContent.trim();if(v)S[S.tab][+sp.dataset.i].n=v.slice(0,24);save();render();
+});
+document.querySelectorAll(".tool").forEach(b=>b.onclick=()=>{S.tool=b.dataset.t;save();render()});
+$("tabA").onclick=()=>{S.tab="a";save();render()};$("tabB").onclick=()=>{S.tab="b";save();render()};
+let armed=false,rt;$("rst").onclick=()=>{
+  if(!armed){armed=true;$("rst").textContent="Aniqmi? Yana bosing";rt=setTimeout(()=>{armed=false;$("rst").textContent="Tozalash"},3000);return}
+  clearTimeout(rt);armed=false;$("rst").textContent="Tozalash";S[S.tab].forEach(s=>s.m=Array(30).fill(""));save();render();toast("Belgilar tozalandi");
+};
+render();
+</script></body></html>
